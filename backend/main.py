@@ -8,14 +8,24 @@ from sqlalchemy import or_
 
 from database import Base, engine, get_db
 from models import Employee
-
+import os
 Base.metadata.create_all(bind=engine)
 
 app = FastAPI(title="Magnus Clone API")
 
+frontend_url = os.getenv("FRONTEND_URL", "")
+
+allowed_origins = [
+    "http://localhost:5173",
+    "http://localhost:3000",
+]
+
+if frontend_url:
+    allowed_origins.append(frontend_url)
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173", "http://localhost:3000"],
+    allow_origins=allowed_origins,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
